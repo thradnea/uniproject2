@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<title>Sezonas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cr:#F5F2EC;--dk:#1A1814;--md:#4A453E;--ac:#8B6E4E;--br:rgba(26,24,20,0.12);--ok:#4A6741;--er:#8B3A3A}
+body{font-family:'DM Sans',sans-serif;background:var(--cr);color:var(--dk);min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:56px;background:var(--cr);border-bottom:1px solid var(--br);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;z-index:99}
+.logo{font-family:'Playfair Display',serif;font-size:18px;cursor:pointer}
+.logo em{color:var(--ac);font-style:italic}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nl{padding:6px 12px;font-size:13px;color:var(--md);background:none;border:none;border-radius:6px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.nl:hover,.nl.active{color:var(--dk);background:rgba(0,0,0,0.05)}
+.nl.active{color:var(--ac);font-weight:500}
+.nav-item{position:relative}
+.drop{position:absolute;top:calc(100% + 4px);left:0;background:#fff;border:1px solid var(--br);border-radius:8px;min-width:150px;padding:4px;display:none;box-shadow:0 4px 16px rgba(0,0,0,0.08);z-index:100}
+.nav-item.open .drop{display:block}
+.drop a{display:block;padding:8px 10px;font-size:13px;color:var(--md);cursor:pointer;border-radius:5px}
+.drop a:hover{background:var(--cr)}
+.res-btn{padding:7px 14px;background:var(--dk);color:#fff;border:none;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif}
+.res-btn:hover{background:var(--ac)}
+
+/* PSL */
+main{padding-top:56px}
+.page{display:none}.page.active{display:block}
+
+/* HERO */
+.hero{max-width:900px;margin:0 auto;padding:4rem 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;min-height:calc(100vh - 56px)}
+h1{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:400;line-height:1.2;margin-bottom:1rem}
+h1 em{font-style:italic;color:var(--ac)}
+.hero p{font-size:14px;color:var(--md);font-weight:300;line-height:1.7;margin-bottom:1.5rem}
+.btns{display:flex;gap:10px}
+.btn{padding:10px 20px;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;border:none;transition:.15s}
+.btn-dk{background:var(--dk);color:#fff}.btn-dk:hover{background:var(--ac)}
+.btn-lt{background:transparent;color:var(--dk);border:1px solid rgba(26,24,20,0.3)}.btn-lt:hover{background:rgba(0,0,0,0.04)}
+.hero-box{background:#E8E0D5;border-radius:12px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;color:var(--md);font-size:16px;border:1px solid var(--br)}
+
+/* SECTIONS */
+.sec{max-width:900px;margin:0 auto;padding:2.5rem 1.5rem}
+.sec-lbl{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin-bottom:6px}
+h2{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:400;margin-bottom:1.5rem}
+
+/* MENIU */
+.cats{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
+.cat{padding:5px 14px;border:1px solid var(--br);border-radius:20px;background:none;font-size:13px;color:var(--md);cursor:pointer;font-family:'DM Sans',sans-serif}
+.cat:hover{border-color:var(--ac);color:var(--ac)}
+.cat.active{background:var(--dk);border-color:var(--dk);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--br);border-radius:8px;overflow:hidden}
+.card-img{height:110px;background:#EDE6DA;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative}
+.alrg{position:absolute;top:6px;right:6px;background:rgba(245,242,236,0.9);border-radius:3px;padding:1px 5px;font-size:9px;color:var(--md)}
+.card-body{padding:10px 12px}
+.card-body p{font-family:'Playfair Display',serif;font-size:14px;margin-bottom:3px}
+.card-body small{font-size:11px;color:var(--md);display:block;margin-bottom:6px;line-height:1.4}
+.card-body strong{font-size:13px;color:var(--ac)}
+
+
+
+/* PAPRASTI PSL */
+.simple{max-width:600px;margin:0 auto;padding:2.5rem 1.5rem}
+.row{display:flex;justify-content:space-between;padding:8px 0;font-size:13px;border-bottom:1px solid var(--br);color:var(--md)}
+.row:last-child{border:none}
+
+/* FORMA */
+.fg{margin-bottom:12px}
+.fg label{display:block;font-size:11px;font-weight:500;color:var(--md);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.fg input,.fg select,.fg textarea{width:100%;padding:8px 10px;background:var(--cr);border:1px solid var(--br);border-radius:6px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none}
+.fg input:focus,.fg select:focus{border-color:var(--ac)}
+.fg input.err{border-color:var(--er)}
+.fg .em{font-size:11px;color:var(--er);display:none;margin-top:2px}
+.fg.he .em{display:block}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fsub{width:100%;padding:10px;background:var(--dk);color:#fff;border:none;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:4px}
+.fsub:hover{background:var(--ac)}
+.fsub:disabled{background:var(--md);cursor:not-allowed}
+.succ{display:none;text-align:center;padding:2rem}
+.succ.show{display:block}
+.succ h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;margin-bottom:6px}
+.succ p{font-size:13px;color:var(--md)}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--br)}
+.faq-q{width:100%;background:none;border:none;padding:12px 0;font-size:13.5px;font-family:'DM Sans',sans-serif;color:var(--dk);cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-align:left}
+.faq-q:hover{color:var(--ac)}
+.faq-q span{font-size:18px;color:var(--ac);line-height:1;flex-shrink:0;transition:.15s}
+.faq-a{font-size:13px;color:var(--md);line-height:1.7;padding-bottom:12px;display:none}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-q span{transform:rotate(45deg)}
+
+/* FOOTERIS */
+footer{background:var(--dk);color:rgba(245,242,236,0.5);padding:1.5rem;margin-top:3rem;font-size:12px;display:flex;justify-content:space-between}
+footer a{color:rgba(245,242,236,0.5);cursor:pointer;margin-left:1rem}
+footer a:hover{color:rgba(245,242,236,0.8)}
+
+/* TOASTAS */
+.toast{position:fixed;bottom:1.25rem;right:1.25rem;background:var(--dk);color:#fff;padding:8px 14px;border-radius:6px;font-size:13px;opacity:0;transform:translateY(6px);transition:.2s;pointer-events:none;z-index:200}
+.toast.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<nav>
+  <div class="logo" onclick="go('home')">Sezonas<em>.</em></div>
+  <ul class="nav-links">
+    <li class="nav-item" id="ni-menu">
+      <button class="nl" onclick="tog('ni-menu')">Meniu ▾</button>
+      <div class="drop">
+        <a onclick="go('menu','pusryciai')">Pusryčiai</a>
+        <a onclick="go('menu','pietus')">Pietūs</a>
+        <a onclick="go('menu','vakariene')">Vakarienė</a>
+        <a onclick="go('menu','desertas')">Desertai</a>
+      </div>
+    </li>
+    <li><button class="nl" id="nl-apie" onclick="go('apie')">Apie</button></li>
+    <li><button class="nl" id="nl-kontaktai" onclick="go('kontaktai')">Kontaktai</button></li>
+    <li><button class="nl" id="nl-pagalba" onclick="go('pagalba')">Pagalba</button></li>
+  </ul>
+  <button class="res-btn" onclick="go('rezervacija')">Rezervuoti →</button>
+</nav>
+
+<main>
+
+<!-- TITULINIS -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div>
+      <p class="sec-lbl">Vilnius · Užupis · Nuo 2019</p>
+      <h1>Maistas Užupio centre</h1>
+      <p>Sezoniniai ingredientai iš vietinių ūkių. Meniu keičiasi kas savaitę.</p>
+      <div class="btns">
+        <button class="btn btn-dk" onclick="go('menu')">Žiūrėti meniu</button>
+        <button class="btn btn-lt" onclick="go('rezervacija')">Rezervuoti</button>
+      </div>
+    </div>
+    <div class="hero-box">Restoranas Sezonas</div>
+  </div>
+</div>
+
+<!-- MENIU -->
+<div class="page" id="page-menu">
+  <div class="sec">
+    <p class="sec-lbl" id="cat-lbl">Meniu</p>
+    <h2>Sezoninis meniu</h2>
+    <div class="cats">
+      <button class="cat active" onclick="setCat(this,'pusryciai')">Pusryčiai</button>
+      <button class="cat" onclick="setCat(this,'pietus')">Pietūs</button>
+      <button class="cat" onclick="setCat(this,'vakariene')">Vakarienė</button>
+      <button class="cat" onclick="setCat(this,'desertas')">Desertai</button>
+    </div>
+    <div class="grid" id="mgrid"></div>
+
+
+  </div>
+</div>
+
+<!-- APIE -->
+<div class="page" id="page-apie">
+  <div class="simple">
+    <p class="sec-lbl">Apie mus</p>
+    <h2>Sezonas</h2>
+    <p style="font-size:14px;color:var(--md);line-height:1.8;margin-bottom:1rem">Restoranas įkurtas 2010 m. Užupyje. ...</p>
+  </div>
+</div>
+
+<!-- KONTAKTAI -->
+<div class="page" id="page-kontaktai">
+  <div class="simple">
+    <p class="sec-lbl">Kontaktai</p>
+    <h2>Susisiekite</h2>
+    <div class="row"><span>Adresas</span><span>Užupio g. 12, Vilnius</span></div>
+    <div class="row"><span>Telefonas</span><span>+370 5 123 4567</span></div>
+    <div class="row"><span>El. paštas</span><span>sezonas@restoranas.lt</span></div>
+    <div class="row"><span>Pirm–Penkt</span><span>12:00 – 22:00</span></div>
+    <div class="row"><span>Šeštadienis</span><span>11:00 – 23:00</span></div>
+    <div class="row"><span>Sekmadienis</span><span>11:00 – 20:00</span></div>
+    <button class="btn btn-dk" style="margin-top:1.25rem" onclick="go('rezervacija')">Rezervuoti stalą →</button>
+  </div>
+</div>
+
+<!-- REZERVACIJA -->
+<div class="page" id="page-rezervacija">
+  <div class="simple">
+    <p class="sec-lbl">Rezervacija</p>
+    <h2>Rezervuoti stalą</h2>
+    <div id="fwrap">
+      <div class="frow">
+        <div class="fg" id="fg-n"><label>Vardas Pavardė *</label><input id="fn" placeholder="Jonas Jonaitis"><span class="em">Įveskite vardą ir pavardę</span></div>
+        <div class="fg" id="fg-e"><label>El. paštas *</label><input id="fe" type="email" placeholder="jonas@pvz.lt"><span class="em">Neteisingas el. paštas</span></div>
+      </div>
+      <div class="frow">
+        <div class="fg" id="fg-d"><label>Data *</label><input id="fd" type="date"><span class="em">Pasirinkite datą</span></div>
+        <div class="fg" id="fg-t"><label>Laikas *</label>
+          <select id="ft"><option value="">— Pasirinkti —</option><option>12:00</option><option>13:00</option><option>18:00</option><option>19:00</option><option>20:00</option></select>
+          <span class="em">Pasirinkite laiką</span>
+        </div>
+      </div>
+      <div class="fg"><label>Svečiai</label>
+        <select><option>1</option><option>2</option><option selected>3–4</option><option>5–6</option><option>7+</option></select>
+      </div>
+      <div class="fg"><label>Pastabos</label><textarea rows="2" placeholder="Alergenai, pageidavimai..."></textarea></div>
+      <button class="fsub" id="fsub" onclick="submitForm()">Pateikti rezervaciją</button>
+    </div>
+    <div class="succ" id="fsucc">
+      <h3>Rezervacija gauta! ✓</h3>
+      <p>Patvirtinimą išsiųsime per 2 valandas.</p>
+      <button class="btn btn-lt" style="margin-top:1rem" onclick="resetForm()">Nauja rezervacija</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGALBA -->
+<div class="page" id="page-pagalba">
+  <div class="simple">
+    <p class="sec-lbl">Pagalba</p>
+    <h2>Kaip galime padėti?</h2>
+
+    <!-- DUK -->
+    <h3 style="font-family:'Playfair Display',serif;font-weight:400;font-size:1.1rem;margin-bottom:0.75rem">Dažniausiai užduodami klausimai</h3>
+    <div id="faq">
+      <div class="faq-item">
+        <button class="faq-q" onclick="togFaq(this)">Kaip atšaukti rezervaciją? <span>+</span></button>
+        <div class="faq-a">Skambinkite +370 5 123 4567 arba rašykite sezonas@restoranas.lt. Prašome informuoti likus bent 2 valandoms.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="togFaq(this)">Ar galima ateiti su augintiniais? <span>+</span></button>
+        <div class="faq-a">Taip, augintiniai laukiami lauko terasoje. Viduje, deja, negalima.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="togFaq(this)">Ar yra vegetariškų patiekalų? <span>+</span></button>
+        <div class="faq-a">Taip — kiekviename meniu yra vegetariškų ir veganiškų variantų. Vakarienės meniu siūlome atskirą 4 kursų vegetarišką degustaciją.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="togFaq(this)">Kaip dažnai keičiasi meniu? <span>+</span></button>
+        <div class="faq-a">Meniu atnaujinamas kas savaitę pagal sezono derlių ir vietinių ūkininkų pasiūlą.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="togFaq(this)">Ar priimate grupes? <span>+</span></button>
+        <div class="faq-a">Taip. Grupėms nuo 7 asmenų rekomenduojame rezervuoti iš anksto telefonu.</div>
+      </div>
+    </div>
+
+    <!-- KONTAKTO FORMA -->
+    <h3 style="font-family:'Playfair Display',serif;font-weight:400;font-size:1.1rem;margin:2rem 0 0.75rem">Rašykite mums</h3>
+    <div id="hwrap">
+      <div class="fg"><label>Vardas *</label><input id="hn" placeholder="Jonas Jonaitis"><span class="em">Įveskite vardą</span></div>
+      <div class="fg" id="hg-e"><label>El. paštas *</label><input id="he" type="email" placeholder="jonas@pvz.lt"><span class="em">Neteisingas el. paštas</span></div>
+      <div class="fg"><label>Tema</label>
+        <select id="ht">
+          <option>Rezervacija</option>
+          <option>Alergenai ir dieta</option>
+          <option>Renginiai ir grupės</option>
+          <option>Kita</option>
+        </select>
+      </div>
+      <div class="fg" id="hg-m"><label>Žinutė *</label><textarea id="hm" rows="3" placeholder="Jūsų klausimas..."></textarea><span class="em">Parašykite žinutę</span></div>
+      <button class="fsub" onclick="submitHelp()">Siųsti žinutę</button>
+    </div>
+    <div class="succ" id="hsucc">
+      <h3>Žinutė išsiųsta! ✓</h3>
+      <p>Atsakysime per 24 valandas.</p>
+      <button class="btn btn-lt" style="margin-top:1rem" onclick="resetHelp()">Siųsti dar kartą</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <span>© 2025 Sezonas Restoranas, Vilnius</span>
+  <div>
+    <a onclick="go('menu')">Meniu</a>
+    <a onclick="go('apie')">Apie</a>
+    <a onclick="go('kontaktai')">Kontaktai</a>
+  </div>
+</footer>
+
+<!-- js -->
+
+<script>
+const MENU={
+  pusryciai:[{n:'Avižinė košė',d:'Avižos, uogos, klevų sirupas',p:'8,50 €',e:'🌾',a:'Glitimas'},{n:'Kiaušinių benediktas',d:'Kiaušiniai, lašiša, hollandaise',p:'13,00 €',e:'🥚',a:'Pienas'},{n:'Blynai',d:'Su šviežiomis uogomis',p:'10,50 €',e:'🥞',a:'Glitimas'},{n:'Avokado ant duonos',d:'Ruda duona, avokadas, žalumynai',p:'11,00 €',e:'🥑',a:null}],
+  pietus:[{n:'Dienos sriuba',d:'Keičiasi kiekvieną dieną',p:'7,00 €',e:'🥣',a:null},{n:'Ūkio salotos',d:'Salotos, sūris, riešutai',p:'14,00 €',e:'🥗',a:'Pienas'},{n:' Lašišos file',d:'Žalumynai, bulvės',p:'19,50 €',e:'🐟',a:''},{n:'Vištienos troškinys',d:'Naminė vištiena, daržovės',p:'17,00 €',e:'🍲',a:null}],
+  vakariene:[{n:'Šerno karbonadas',d:'Šernas, miško grybai, bruknių padažas',p:'28,00 €',e:'🫕',a:null},{n:'Ėriuko koja',d:'Lėtai kepta, pipirmėčių pagardas',p:'32,00 €',e:'🥩',a:null},{n:'Ešerio filė',d:'Karamelizuotas poras, krapų sviestas',p:'24,00 €',e:'🐠',a:''},{n:'Vegetarinis meniu',d:'4 kursų degustacinis',p:'38,00 €',e:'🌿',a:'Pienas'}],
+  desertas:[{n:'Šokoladinis lava tortas',d:'Šokoladas, vanilės ledai',p:'9,00 €',e:'🍫',a:'Pienas'},{n:'Sezoninių vaisių sorbetas',d:'Šviežūs vaisiai',p:'7,00 €',e:'🍑',a:null},{n:'Medaus tortas',d:'',p:'8,50 €',e:'🍰',a:'Glitimas'},{n:'Varškės kūčiukai',d:'Uogos, vanilės padažas',p:'8,00 €',e:'🫐',a:'Pienas'}]
+};
+const CATS={pusryciai:'Pusryčiai',pietus:'Pietūs',vakariene:'Vakarienė',desertas:'Desertai'};
+let curCat='pusryciai';
+
+function go(page,sub){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nl').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  const nl=document.getElementById('nl-'+page); if(nl)nl.classList.add('active');
+  document.getElementById('ni-menu')?.classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(page==='menu'){sub?setCatByKey(sub):renderMenu(curCat);}
+}
+
+function tog(id){document.getElementById(id).classList.toggle('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('.nav-item'))document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('open'));});
+
+function setCat(btn,cat){
+  document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); curCat=cat;
+  document.getElementById('cat-lbl').textContent=CATS[cat];
+  renderMenu(cat);
+}
+function setCatByKey(cat){
+  curCat=cat;
+  document.querySelectorAll('.cat').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick')?.includes(`'${cat}'`)));
+  document.getElementById('cat-lbl').textContent=CATS[cat];
+  renderMenu(cat);
+}
+function renderMenu(cat){
+  document.getElementById('mgrid').innerHTML=(MENU[cat]||[]).map(i=>`
+    <div class="card">
+      <div class="card-img"><span>${i.e}</span>${i.a?`<span class="alrg">${i.a}</span>`:''}</div>
+      <div class="card-body"><p>${i.n}</p><small>${i.d}</small><strong>${i.p}</strong></div>
+    </div>`).join('');
+}
+
+function submitForm(){
+  const F=[{id:'fn',g:'fg-n',ok:v=>v.trim().split(' ').length>=2},{id:'fe',g:'fg-e',ok:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},{id:'fd',g:'fg-d',ok:v=>v!==''},{id:'ft',g:'fg-t',ok:v=>v!==''}];
+  let ok=true;
+  F.forEach(f=>{const el=document.getElementById(f.id),g=document.getElementById(f.g);if(!f.ok(el.value)){g.classList.add('he');el.classList.add('err');ok=false;}else{g.classList.remove('he');el.classList.remove('err');}});
+  if(!ok){toast('Prašome užpildyti privalomus laukus');return;}
+  const btn=document.getElementById('fsub');btn.disabled=true;btn.textContent='Siunčiama...';
+  setTimeout(()=>{document.getElementById('fwrap').style.display='none';document.getElementById('fsucc').classList.add('show');},800);
+}
+function resetForm(){
+  document.getElementById('fwrap').style.display='block';
+  document.getElementById('fsucc').classList.remove('show');
+  const btn=document.getElementById('fsub');btn.disabled=false;btn.textContent='Pateikti rezervaciją';
+  ['fn','fe','fd','ft'].forEach(id=>{const el=document.getElementById(id);if(el){el.value='';el.classList.remove('err');}});
+  ['fg-n','fg-e','fg-d','fg-t'].forEach(id=>document.getElementById(id)?.classList.remove('he'));
+}
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+
+document.addEventListener('keydown',e=>{
+  if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;
+  const K={'1':()=>go('home'),'2':()=>go('menu'),'3':()=>go('rezervacija'),'4':()=>go('apie'),'5':()=>go('kontaktai'),'6':()=>go('pagalba')};
+  if(K[e.key]){e.preventDefault();K[e.key]();}
+});
+
+function togFaq(btn){
+  const item=btn.closest('.faq-item');
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)item.classList.add('open');
+}
+
+function submitHelp(){
+  const fields=[{id:'hn',g:'hg-n',ok:v=>v.trim().length>1},{id:'he',g:'hg-e',ok:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},{id:'hm',g:'hg-m',ok:v=>v.trim().length>3}];
+  let ok=true;
+  fields.forEach(f=>{
+    const el=document.getElementById(f.id),g=document.getElementById(f.g);
+    if(!g)return;
+    if(!f.ok(el.value)){g.classList.add('he');ok=false;}else{g.classList.remove('he');}
+  });
+  if(!ok){toast('Prašome užpildyti privalomus laukus');return;}
+  const btn=document.querySelector('#hwrap .fsub');btn.disabled=true;btn.textContent='Siunčiama...';
+  setTimeout(()=>{document.getElementById('hwrap').style.display='none';document.getElementById('hsucc').classList.add('show');},800);
+}
+function resetHelp(){
+  document.getElementById('hwrap').style.display='block';
+  document.getElementById('hsucc').classList.remove('show');
+  const btn=document.querySelector('#hwrap .fsub');btn.disabled=false;btn.textContent='Siųsti žinutę';
+  ['hn','he','hm'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  ['hg-e','hg-m'].forEach(id=>document.getElementById(id)?.classList.remove('he'));
+}
+
+renderMenu('pusryciai');
+document.getElementById('fd').min=new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
